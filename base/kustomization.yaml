@@ -4,3 +4,6 @@ kind: Kustomization
 
 resources:
   - satellite-api
+  - satellite-decoder
+  - satellite-receiver
+  - satellite-simulator

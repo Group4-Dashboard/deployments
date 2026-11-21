@@ -1,0 +1,24 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: satellite-receiver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: satellite-receiver
+  template:
+    metadata:
+      labels:
+        app: satellite-receiver
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: satellite-receiver
+          image: ghcr.io/group4-dashboard/satellite-receiver
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
