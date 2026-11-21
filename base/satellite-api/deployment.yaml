@@ -1,0 +1,24 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: satellite-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: satellite-api
+  template:
+    metadata:
+      labels:
+        app: satellite-api
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: satellite-api
+          image: ghcr.io/group4-dashboard/satellite-api
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
