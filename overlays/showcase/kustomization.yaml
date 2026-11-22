@@ -15,4 +15,5 @@ images:
 - name: ghcr.io/group4-dashboard/satellite-receiver
   newTag: prod-90636a0
 - name: ghcr.io/group4-dashboard/satellite-simulator
-  newTag: prod-5f15d23
+  newName: ghcr.io/group4-dashboard/satellite-simulator
+  newTag: prod-2321210
