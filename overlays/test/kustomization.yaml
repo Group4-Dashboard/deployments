@@ -8,7 +8,8 @@ resources:
 
 images:
 - name: ghcr.io/group4-dashboard/satellite-api
-  newTag: prod-237d8d3
+  newName: ghcr.io/group4-dashboard/satellite-api
+  newTag: dev-3980a58
 - name: ghcr.io/group4-dashboard/satellite-decoder
   newName: ghcr.io/group4-dashboard/satellite-decoder
   newTag: dev-fc4bc28
