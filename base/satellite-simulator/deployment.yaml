@@ -22,3 +22,6 @@ spec:
             - name: http
               containerPort: 8080
               protocol: TCP
+            - name: tcp
+              containerPort: 30002
+              protocol: TCP
