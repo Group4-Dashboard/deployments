@@ -18,4 +18,4 @@ images:
   newTag: dev-736b99e
 - name: ghcr.io/group4-dashboard/satellite-simulator
   newName: ghcr.io/group4-dashboard/satellite-simulator
-  newTag: dev-77cd661
+  newTag: dev-a84f9e7
