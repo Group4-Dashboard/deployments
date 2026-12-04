@@ -10,10 +10,10 @@ spec:
   primaryUpdateStrategy: unsupervised
   storage:
     size: 1Gi
-    storageClass: rook-ceph-block
+    storageClass: berry-storage-block
   walStorage:
     size: 1Gi
-    storageClass: rook-ceph-block
+    storageClass: berry-storage-block
   resources:
     requests:
       cpu: 500m
