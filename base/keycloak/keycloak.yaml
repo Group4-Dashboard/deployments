@@ -3,6 +3,7 @@ apiVersion: k8s.keycloak.org/v2beta1
 kind: Keycloak
 metadata:
   name: keycloak
+  namespace: env-group4-sso
 spec:
   instances: 1
 
