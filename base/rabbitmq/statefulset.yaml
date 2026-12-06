@@ -51,26 +51,26 @@ spec:
               cpu: 500m
               memory: 512Mi
 
-          startupProbe:
-            tcpSocket:
-              port: amqp
-            periodSeconds: 5
-            failureThreshold: 24
-            timeoutSeconds: 2
+          # startupProbe:
+          #   tcpSocket:
+          #     port: amqp
+          #   periodSeconds: 5
+          #   failureThreshold: 24
+          #   timeoutSeconds: 2
 
-          readinessProbe:
-            tcpSocket:
-              port: amqp
-            periodSeconds: 10
-            failureThreshold: 3
-            timeoutSeconds: 2
+          # readinessProbe:
+          #   tcpSocket:
+          #     port: amqp
+          #   periodSeconds: 10
+          #   failureThreshold: 3
+          #   timeoutSeconds: 2
 
-          livenessProbe:
-            tcpSocket:
-              port: amqp
-            periodSeconds: 30
-            failureThreshold: 3
-            timeoutSeconds: 2
+          # livenessProbe:
+          #   tcpSocket:
+          #     port: amqp
+          #   periodSeconds: 30
+          #   failureThreshold: 3
+          #   timeoutSeconds: 2
 
           volumeMounts:
             - name: data
