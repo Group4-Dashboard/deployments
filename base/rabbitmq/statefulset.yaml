@@ -38,7 +38,7 @@ spec:
                   key: password
 
             - name: RABBITMQ_NODENAME
-              value: rabbit@rabbitmq-0.rabbitmq
+              value: rabbit@rabbitmq-0
 
           ports:
             - name: amqp
