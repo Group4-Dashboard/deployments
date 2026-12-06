@@ -9,3 +9,4 @@ resources:
   - satellite-simulator
   - postgresql
   - object-storage
+  - rabbitmq
