@@ -10,3 +10,4 @@ resources:
   - postgresql
   - object-storage
   - rabbitmq
+  - keycloak
