@@ -16,8 +16,8 @@ spec:
     storageClass: berry-storage-block
   resources:
     requests:
-      cpu: 500m
+      cpu: 100m
       memory: 256Mi
     limits:
-      cpu: 1
+      cpu: 250m
       memory: 512Mi
