@@ -7,3 +7,5 @@ resources:
   - satellite-decoder
   - satellite-receiver
   - satellite-simulator
+  - postgresql
+  - object-storage
