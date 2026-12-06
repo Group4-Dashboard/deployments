@@ -37,9 +37,6 @@ spec:
                   name: rabbitmq-credentials
                   key: password
 
-            - name: RABBITMQ_NODENAME
-              value: rabbit@rabbitmq-0
-
           ports:
             - name: amqp
               containerPort: 5672
@@ -54,27 +51,26 @@ spec:
               cpu: 500m
               memory: 512Mi
 
+          startupProbe:
+            tcpSocket:
+              port: amqp
+            periodSeconds: 5
+            failureThreshold: 24
+            timeoutSeconds: 2
+
           readinessProbe:
-            exec:
-              command:
-                - rabbitmq-diagnostics
-                - -q
-                - check_running
-            initialDelaySeconds: 20
+            tcpSocket:
+              port: amqp
             periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 6
+            failureThreshold: 3
+            timeoutSeconds: 2
 
           livenessProbe:
-            exec:
-              command:
-                - rabbitmq-diagnostics
-                - -q
-                - ping
-            initialDelaySeconds: 60
+            tcpSocket:
+              port: amqp
             periodSeconds: 30
-            timeoutSeconds: 10
             failureThreshold: 3
+            timeoutSeconds: 2
 
           volumeMounts:
             - name: data
