@@ -12,6 +12,10 @@ The repository currently deploys:
 - `satellite-decoder`
 - `satellite-receiver`
 - `satellite-simulator`
+- `postgresql`
+- `object-storage`
+- `rabbitmq`
+- `keycloak`
 
 Container images are stored in the Group 4 - Dashboard GitHub Container Registry.
 
@@ -19,10 +23,15 @@ Container images are stored in the Group 4 - Dashboard GitHub Container Registry
 
 ```text
 base/
+├── keycloak/
+├── object-storage/
+├── postgresql/
+├── rabbitmq/
 ├── satellite-api/
 ├── satellite-decoder/
 ├── satellite-receiver/
 └── satellite-simulator/
+
 
 overlays/
 ├── test/
@@ -31,14 +40,7 @@ overlays/
 
 ### Base
 
-The `base` directory contains the common resources for each service:
-
-- Deployment
-- Service
-- Route, when public access is required
-- Kustomization configuration
-
-Only `satellite-api` currently has a public OpenShift Route.
+The `base` directory contains resources for each service.
 
 ### Overlays
 
