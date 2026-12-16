@@ -6,3 +6,12 @@ metadata:
 spec:
   generateBucketName: failed-messages
   storageClassName: berry-storage-object
+
+---
+apiVersion: objectbucket.io/v1alpha1
+kind: ObjectBucketClaim
+metadata:
+  name: telemetry-raw
+spec:
+  generateBucketName: telemetry-raw
+  storageClassName: berry-storage-object

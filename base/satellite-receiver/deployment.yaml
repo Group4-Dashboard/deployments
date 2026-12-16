@@ -5,6 +5,8 @@ metadata:
   name: satellite-receiver
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: satellite-receiver
@@ -13,12 +15,106 @@ spec:
       labels:
         app: satellite-receiver
     spec:
+      terminationGracePeriodSeconds: 60
       imagePullSecrets:
         - name: ghcr-secret
       containers:
         - name: satellite-receiver
           image: ghcr.io/group4-dashboard/satellite-receiver
+          env:
+            - name: GS_ADDR
+              value: "satellite-simulator:30002"
+            - name: TCP_KEEPALIVE
+              value: "15s"
+            - name: RECONNECT_MIN
+              value: "1s"
+            - name: RECONNECT_MAX
+              value: "5s"
+            - name: CHUNK_MAX_BYTES
+              value: "100"
+            - name: CHUNK_MAX_AGE
+              value: "15s"
+            - name: SPOOL_MAX_BYTES
+              value: "104857600"
+            - name: SATELLITE_ID
+              value: "inhollandsat-1"
+            - name: GROUND_STATION_ID
+              value: "simulator"
+            - name: BUCKET_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_HOST
+            - name: BUCKET_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_PORT
+            - name: S3_ENDPOINT
+              value: "https://$(BUCKET_HOST):$(BUCKET_PORT)"
+            - name: S3_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_NAME
+            - name: S3_REGION
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_REGION
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: telemetry-raw
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: telemetry-raw
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: RABBITMQ_HOST
+              value: "rabbitmq:5672"
+            - name: RABBITMQ_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-credentials
+                  key: username
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-credentials
+                  key: password
+            - name: RABBITMQ_EXCHANGE
+              value: "telemetry.ingest"
+            - name: RABBITMQ_QUEUE
+              value: "telemetry.raw.uploaded"
+            - name: RABBITMQ_ROUTING_KEY
+              value: "raw.chunk.uploaded"
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 250m
+              memory: 512Mi
+          volumeMounts:
+            - name: spool
+              mountPath: /app/data
+      volumes:
+        - name: spool
+          emptyDir: {}
