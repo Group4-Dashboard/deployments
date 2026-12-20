@@ -5,3 +5,6 @@ kind: Kustomization
 resources:
   - postgresql.yaml
   - keycloak.yaml
+  # - password.yaml
+  # - external-secret.yaml
+  # - realm-import.yaml

@@ -1,0 +1,122 @@
+# ---
+# apiVersion: k8s.keycloak.org/v2beta1
+# kind: KeycloakRealmImport
+# metadata:
+#   name: inhollandsat1-realm-import
+# spec:
+#   keycloakCRName: keycloak
+
+#   placeholders:
+#     POC_USER_PASSWORD:
+#       secret:
+#         name: keycloak-poc-user
+#         key: password
+
+#   realm:
+#     id: inhollandsat1
+#     realm: inhollandsat1
+#     displayName: InhollandSat1
+#     enabled: true
+#     sslRequired: external
+#     registrationAllowed: false
+#     loginWithEmailAllowed: true
+#     duplicateEmailsAllowed: false
+#     resetPasswordAllowed: true
+
+#     roles:
+#       realm:
+#         - name: user
+#           description: Standard user role across InhollandSat1 applications
+#         - name: admin
+#           description: Administrator role for InhollandSat1
+
+#     users:
+#       - username: poc-user
+#         enabled: true
+#         emailVerified: true
+#         firstName: PoC
+#         lastName: User
+#         email: poc-user@inhollandsat1.local
+#         credentials:
+#           - type: password
+#             value: "${POC_USER_PASSWORD}"
+#             temporary: false
+#         realmRoles:
+#           - user
+
+#     components:
+#       org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy:
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000001
+#           name: Trusted Hosts (Anonymous)
+#           providerId: trusted-hosts
+#           subType: anonymous
+#           subComponents: {}
+#           config:
+#             host-sending-registration-request-must-match:
+#               - "true"
+#             client-uris-must-match:
+#               - "true"
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000002
+#           name: Consent Required (Anonymous)
+#           providerId: consent-required
+#           subType: anonymous
+#           subComponents: {}
+#           config: {}
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000003
+#           name: Full Scope Disabled (Anonymous)
+#           providerId: scope
+#           subType: anonymous
+#           subComponents: {}
+#           config: {}
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000004
+#           name: Max Clients Limit (Anonymous)
+#           providerId: max-clients
+#           subType: anonymous
+#           subComponents: {}
+#           config:
+#             max-clients:
+#               - "50"
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000005
+#           name: Trusted Hosts (Authenticated)
+#           providerId: trusted-hosts
+#           subType: authenticated
+#           subComponents: {}
+#           config:
+#             host-sending-registration-request-must-match:
+#               - "false"
+#             client-uris-must-match:
+#               - "true"
+#             trusted-hosts:
+#               - "*.apps.inholland-minor.openshift.eu"
+#               - "localhost"
+#               - "127.0.0.1"
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000006
+#           name: Allowed Client Scopes (Authenticated)
+#           providerId: allowed-client-templates
+#           subType: authenticated
+#           subComponents: {}
+#           config:
+#             allow-default-scopes:
+#               - "true"
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000007
+#           name: Allowed Protocol Mapper Types (Authenticated)
+#           providerId: allowed-protocol-mappers
+#           subType: authenticated
+#           subComponents: {}
+#           config:
+#             allowed-protocol-mapper-types:
+#               - oidc-full-name-mapper
+#               - oidc-usermodel-attribute-mapper
+#               - oidc-sha256-pairwise-sub-mapper
+#               - oidc-usermodel-property-mapper
+#               - oidc-address-mapper
+#               - oidc-usermodel-realm-role-mapper
+#               - oidc-usermodel-client-role-mapper
+#         - id: 7b4e1c20-3a41-4d8a-9c01-000000000008
+#           name: Max Clients Limit (Authenticated)
+#           providerId: max-clients
+#           subType: authenticated
+#           subComponents: {}
+#           config:
+#             max-clients:
+#               - "50"
