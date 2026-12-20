@@ -2,7 +2,7 @@
 apiVersion: k8s.keycloak.org/v2beta1
 kind: Keycloak
 metadata:
-  name: keycloak
+  name: keycloak-env-group4
   namespace: env-group4-sso
 spec:
   instances: 1
@@ -22,11 +22,13 @@ spec:
   http:
     httpEnabled: true
 
+  hostname: 
+    hostname: keycloak-env-group4.apps.inholland-minor.openshift.eu
+
   proxy:
-    headers: xforwarded
+    headers: forwarded
 
   ingress:
-    enabled: true
     className: openshift-default
 
   resources:
