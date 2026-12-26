@@ -5,6 +5,8 @@ metadata:
   name: satellite-decoder
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: satellite-decoder
@@ -13,12 +15,108 @@ spec:
       labels:
         app: satellite-decoder
     spec:
+      terminationGracePeriodSeconds: 60
       imagePullSecrets:
         - name: ghcr-secret
       containers:
         - name: satellite-decoder
           image: ghcr.io/group4-dashboard/satellite-decoder
+          env:
+            - name: BUCKET_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_HOST
+            - name: BUCKET_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_PORT
+            - name: S3_ENDPOINT
+              value: "https://$(BUCKET_HOST):$(BUCKET_PORT)"
+            - name: S3_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_NAME
+            - name: S3_REGION
+              valueFrom:
+                configMapKeyRef:
+                  name: telemetry-raw
+                  key: BUCKET_REGION
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: telemetry-raw
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: telemetry-raw
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: RABBITMQ_HOST
+              value: "rabbitmq:5672"
+            - name: RABBITMQ_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-credentials
+                  key: username
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-credentials
+                  key: password
+            - name: RABBITMQ_EXCHANGE
+              value: "telemetry.ingest"
+            - name: RABBITMQ_QUEUE
+              value: "telemetry.raw.uploaded"
+            - name: RABBITMQ_ROUTING_KEY
+              value: "raw.chunk.uploaded"
+            - name: RABBITMQ_DECODED_QUEUE
+              value: "telemetry.decoded"
+            - name: RABBITMQ_DECODED_ROUTING_KEY
+              value: "telemetry.decoded"
+            - name: RABBITMQ_FAILED_QUEUE
+              value: "telemetry.decode.failed"
+            - name: RABBITMQ_FAILED_ROUTING_KEY
+              value: "telemetry.decode.failed"
+            - name: RABBITMQ_DEAD_QUEUE
+              value: "telemetry.raw.dead"
+            - name: RABBITMQ_DEAD_EXCHANGE
+              value: "telemetry.dead"
+            - name: CHUNK_MAX_BYTES
+              value: "1000000"
+            - name: PROCESSING_TIMEOUT
+              value: "30s"
+            - name: MAX_RETRIES
+              value: "5"
+            - name: RETRY_DELAY
+              value: "5s"
+            - name: CLEANUP_INTERVAL
+              value: "5m"
+            - name: RECEIPT_RETENTION
+              value: "0s"
+            - name: HEALTH_ADDR
+              value: ":8080"
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 250m
+              memory: 512Mi
