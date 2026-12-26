@@ -12,7 +12,7 @@ images:
   newTag: dev-1c1c8bc
 - name: ghcr.io/group4-dashboard/satellite-decoder
   newName: ghcr.io/group4-dashboard/satellite-decoder
-  newTag: dev-fc4bc28
+  newTag: dev-8ceab8a
 - name: ghcr.io/group4-dashboard/satellite-receiver
   newName: ghcr.io/group4-dashboard/satellite-receiver
   newTag: dev-6051846
